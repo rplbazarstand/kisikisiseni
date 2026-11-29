@@ -1,0 +1,1153 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b18">
+<title>Grand Art Opera | Seni Budaya XI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+--bg:#110a13;
+--panel:#211321;
+--gold:#e5bd72;
+--gold2:#f7dda2;
+--red:#a62c40;
+--cream:#fff1d9;
+--muted:#bdaeb9;
+--line:#553348;
+--green:#65d6a0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--cream);
+font-family:'DM Sans',sans-serif;
+overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+#particles{
+position:fixed;inset:0;
+pointer-events:none;z-index:-1;overflow:hidden
+}
+.spark{
+position:absolute;width:4px;height:4px;
+border-radius:50%;background:var(--gold2);
+box-shadow:0 0 12px var(--gold);
+animation:float linear infinite;opacity:.5
+}
+@keyframes float{
+0%{transform:translateY(105vh);opacity:0}
+20%{opacity:.7}
+100%{transform:translateY(-10vh);opacity:0}
+}
+.topbar{
+height:68px;position:sticky;top:0;z-index:30;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 5%;background:#130b15ed;
+border-bottom:1px solid #a67c4738;
+backdrop-filter:blur(15px)
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+width:40px;height:40px;border:1px solid var(--gold);
+border-radius:50%;display:grid;place-items:center;color:var(--gold)
+}
+.brand strong{font:700 15px Cinzel;letter-spacing:2px}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.top-actions button{
+background:transparent;color:var(--cream);
+border:1px solid var(--line);border-radius:9px;padding:9px 13px
+}
+.top-actions button:hover{color:var(--gold)}
+.hero{
+height:740px;min-height:620px;
+position:relative;overflow:hidden;
+background:#150b18;isolation:isolate
+}
+.stage-background{
+position:absolute;inset:0;
+background:
+radial-gradient(ellipse at 50% 35%,#b8784560,transparent 50%),
+linear-gradient(180deg,#180d20,#392039 65%,#100a13);
+}
+.stage-frame{
+position:absolute;inset:65px 12% 0;
+border:8px solid #a8793e;border-bottom:0;
+background:
+radial-gradient(ellipse at 50% 35%,#fff3c255,transparent 50%),
+linear-gradient(180deg,#492b43,#17101d);
+box-shadow:0 0 50px #e8b45b40;
+overflow:hidden
+}
+.stage-sign{
+position:absolute;top:17px;left:50%;
+transform:translateX(-50%);
+font:700 13px Cinzel;letter-spacing:5px;
+color:#f3d394;white-space:nowrap;z-index:3
+}
+.stage-floor{
+position:absolute;bottom:0;width:100%;height:20%;
+background:linear-gradient(180deg,#75483d,#21131c);
+border-top:3px solid #c49555
+}
+.stage-floor:after{
+content:"";position:absolute;inset:0;
+background:repeating-linear-gradient(90deg,transparent 0 80px,#ffffff09 81px 83px)
+}
+.chandelier{
+position:absolute;top:0;left:50%;
+transform:translateX(-50%);
+color:#f5d68d;font-size:55px;
+z-index:4;animation:glow 3s infinite alternate
+}
+@keyframes glow{
+from{filter:drop-shadow(0 0 5px #d8a64e)}
+to{filter:drop-shadow(0 0 25px #ffe8a5)}
+}
+.spotlight{
+position:absolute;top:-20px;width:35%;height:100%;
+z-index:2;pointer-events:none;opacity:.5;filter:blur(12px)
+}
+.spotlight.one{
+left:15%;background:linear-gradient(180deg,#ffdb8b66,transparent);
+clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);
+animation:lightMove 5s infinite alternate
+}
+.spotlight.two{
+right:15%;background:linear-gradient(180deg,#e4a5c755,transparent);
+clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);
+animation:lightMove 6s infinite alternate-reverse
+}
+@keyframes lightMove{
+from{transform:rotate(-8deg)}
+to{transform:rotate(8deg)}
+}
+
+/* PEMAIN BIOLA */
+.musician{
+position:absolute;left:50%;bottom:11%;
+transform:translateX(-50%);
+width:min(400px,85%);z-index:4;
+filter:drop-shadow(0 0 25px #f4bd6550);
+animation:musicianIn 2s ease both
+}
+.violinist{width:100%;overflow:visible}
+@keyframes musicianIn{
+from{opacity:0;transform:translate(-50%,40px)}
+to{opacity:1;transform:translate(-50%,0)}
+}
+.bow-arm{
+transform-origin:305px 175px;
+animation:armPlay 1.2s ease-in-out infinite alternate
+}
+.bow{
+transform-origin:190px 160px;
+animation:bowPlay 1.2s ease-in-out infinite alternate
+}
+@keyframes armPlay{
+from{transform:rotate(-9deg)}
+to{transform:rotate(12deg)}
+}
+@keyframes bowPlay{
+from{transform:rotate(-7deg)}
+to{transform:rotate(8deg)}
+}
+.music-note{
+position:absolute;color:#f8d78c;font-size:32px;
+animation:musicFloat 3s infinite ease-in-out
+}
+.note1{top:10%;left:-10%}
+.note2{top:35%;right:-8%;animation-delay:1s}
+.note3{top:0;right:5%;animation-delay:2s}
+@keyframes musicFloat{
+0%,100%{transform:translateY(10px) rotate(-10deg);opacity:.3}
+50%{transform:translateY(-25px) rotate(15deg);opacity:1}
+}
+
+/* TIRAI */
+.curtain{
+position:absolute;z-index:12;top:0;
+width:52%;height:100%;
+background:repeating-linear-gradient(
+90deg,#42091e 0,#8e1939 23px,#510c25 47px,
+#a32b48 66px,#43091d 90px);
+box-shadow:inset 0 0 55px #16040c,0 0 30px #000;
+transition:transform 3s cubic-bezier(.75,0,.2,1);
+}
+.curtain:before{
+content:"";position:absolute;inset:0;
+background:repeating-linear-gradient(
+90deg,transparent 0 20px,#ffffff13 22px,#00000025 38px);
+}
+.curtain-left{
+left:0;border-right:5px solid #d5a35c;
+transform:translateX(0)
+}
+.curtain-right{
+right:0;border-left:5px solid #d5a35c;
+transform:translateX(0)
+}
+.curtain-left:after,.curtain-right:after{
+content:"✦";position:absolute;top:48%;
+font-size:45px;color:#e9c47e
+}
+.curtain-left:after{right:10px}
+.curtain-right:after{left:10px}
+.hero.stage-open .curtain-left{transform:translateX(-103%)}
+.hero.stage-open .curtain-right{transform:translateX(103%)}
+
+.stage-caption{
+position:absolute;z-index:8;top:24%;
+left:50%;transform:translateX(-50%);
+width:90%;max-width:800px;text-align:center;
+opacity:0;pointer-events:none;
+transition:opacity 2s ease 1.3s
+}
+.hero.stage-open .stage-caption{
+opacity:1;pointer-events:auto
+}
+.eyebrow{
+color:var(--gold2);font-size:11px;
+letter-spacing:5px;margin-bottom:20px
+}
+.stage-caption h1{
+font:800 clamp(35px,7vw,72px)/1.15 Cinzel;
+color:#fff1d5;text-shadow:0 5px 30px #000
+}
+.stage-caption h1 span{color:var(--gold)}
+.stage-caption p{
+max-width:600px;margin:20px auto;
+line-height:1.9;color:#f0ded2;font-size:14px
+}
+.hero-buttons{
+display:flex;gap:12px;justify-content:center;flex-wrap:wrap
+}
+.btn{
+border:1px solid var(--gold);padding:13px 22px;
+border-radius:5px;background:linear-gradient(120deg,#b47c37,#e6bd73);
+color:#24131b;font-weight:800;transition:.3s
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 25px #d6a34b40}
+.btn-outline{background:#180d19cc;color:var(--gold)}
+.stage-controls{
+position:absolute;z-index:20;bottom:22px;
+left:50%;transform:translateX(-50%)
+}
+.stage-button{
+background:linear-gradient(135deg,#d9ad68,#f7df9f);
+border:2px solid #fff0c2;color:#311321;
+padding:13px 25px;border-radius:40px;
+font-weight:800;box-shadow:0 0 25px #e5bd7270;
+white-space:nowrap
+}
+.stage-button:hover{transform:scale(1.07)}
+main{max-width:1300px;margin:auto;padding:40px 5% 90px}
+.section-title{text-align:center;margin:20px 0 35px}
+.section-title small{color:var(--gold);letter-spacing:4px}
+.section-title h2{font:700 clamp(25px,4vw,39px) Cinzel;margin:12px 0}
+.section-title p{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0 55px}
+.stat{
+padding:22px;background:linear-gradient(135deg,#2a1728,#1b101d);
+border:1px solid #8d654d55;border-radius:12px;text-align:center
+}
+.stat i{color:var(--gold);font-size:22px;margin-bottom:12px}
+.stat strong{display:block;font:700 27px Cinzel;color:var(--gold2)}
+.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:25px;align-items:start}
+.sidebar{
+position:sticky;top:88px;background:#1c101e;
+border:1px solid var(--line);border-radius:12px;
+padding:18px;max-height:calc(100vh - 110px);overflow-y:auto
+}
+.sidebar h3{font:600 15px Cinzel;color:var(--gold);margin:5px 0 15px}
+.search{
+width:100%;padding:12px;background:#100912;
+border:1px solid var(--line);border-radius:8px;
+color:white;outline:none;margin-bottom:17px
+}
+.search:focus{border-color:var(--gold)}
+.nav-group{font-size:10px;color:var(--gold);letter-spacing:2px;margin:15px 0 8px}
+.nav-item{
+display:flex;align-items:center;gap:10px;padding:10px;
+color:#c9b9c4;border-radius:7px;font-size:12px;
+cursor:pointer;transition:.2s;margin-bottom:3px
+}
+.nav-item:hover,.nav-item.active{background:#4b263a;color:var(--gold2)}
+.nav-item .num{font-size:10px;opacity:.6;min-width:20px}
+.nav-item.done:after{content:"✓";margin-left:auto;color:var(--green)}
+.content{min-width:0}
+.welcome-card{
+background:linear-gradient(130deg,#442037,#241424);
+border:1px solid #a8795055;border-radius:14px;
+padding:28px;margin-bottom:22px;position:relative;overflow:hidden
+}
+.welcome-card:after{
+content:"♫";position:absolute;right:25px;top:-20px;
+font:150px Cinzel;color:#ffffff0b
+}
+.welcome-card h2{font:700 24px Cinzel;color:var(--gold2);margin-bottom:12px}
+.welcome-card p{color:#e0cbd6;line-height:1.8;font-size:13px}
+.progress-wrap{margin-top:20px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px}
+.progress{height:7px;background:#110b14;border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#a45d36,#f5d38c);transition:.5s}
+.lesson{
+background:linear-gradient(145deg,#261627,#1b101e);
+border:1px solid #674252;border-radius:14px;padding:30px;
+box-shadow:0 15px 45px #0007;animation:appear .4s ease
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:none}
+}
+.lesson-head{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}
+.lesson-head small{color:var(--gold);letter-spacing:3px}
+.lesson-head h2{font:700 clamp(23px,4vw,34px) Cinzel;margin:12px 0;color:var(--gold2)}
+.lesson-head p{color:var(--muted);font-size:13px}
+.lesson h3{font:600 17px Cinzel;color:var(--gold);margin:24px 0 10px}
+.lesson p,.lesson li{font-size:14px;line-height:1.9;color:#e8dbe4}
+.lesson ul,.lesson ol{padding-left:22px;margin:8px 0}
+.example{
+background:#120b15;border:1px dashed #8c644d;
+padding:15px;border-radius:8px;margin:12px 0
+}
+.example strong{color:var(--gold2)}
+.callout{
+margin:17px 0;padding:15px 17px;
+border-left:3px solid var(--gold);
+background:#5a3a3428;border-radius:0 8px 8px 0;
+font-size:13px;line-height:1.8
+}
+.tag{
+display:inline-block;background:#643044;color:#f6dba8;
+padding:5px 10px;border-radius:20px;font-size:10px;margin:3px
+}
+.lesson-footer{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.lesson-footer button{
+border:1px solid var(--gold);background:#3a2131;
+color:var(--gold2);border-radius:7px;padding:12px 17px;font-weight:700
+}
+.lesson-footer button:disabled{opacity:.3;cursor:not-allowed}
+.quiz-section{
+margin-top:55px;padding:28px;background:#211321;
+border:1px solid var(--line);border-radius:14px
+}
+.quiz-section h2{font:700 25px Cinzel;color:var(--gold2);margin-bottom:8px}
+.quiz-section>p{font-size:13px;color:var(--muted);margin-bottom:22px}
+.question{
+padding:17px;background:#140d17;border-radius:9px;
+margin:12px 0;border:1px solid #513449
+}
+.question p{font-weight:700;font-size:14px;line-height:1.7;margin-bottom:13px}
+.option{
+display:block;padding:10px;border:1px solid #493044;
+border-radius:7px;margin:7px 0;font-size:13px;cursor:pointer
+}
+.option:hover{border-color:var(--gold);background:#352034}
+.option input{margin-right:9px;accent-color:#d5a65e}
+.option.correct{border-color:var(--green);background:#16402b55}
+.option.wrong{border-color:#ed7180;background:#5b182655}
+#quizResult{margin-top:18px;line-height:1.8;font-size:14px}
+footer{text-align:center;padding:35px 15px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer strong{font-family:Cinzel;color:var(--gold)}
+.toast{
+position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+background:#4b2a3c;border:1px solid var(--gold);
+padding:12px 20px;border-radius:9px;z-index:50;display:none;font-size:13px
+}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}
+.sidebar{position:relative;top:auto;max-height:none}
+.nav-list{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+}
+@media(max-width:550px){
+.topbar{padding:0 4%}
+.brand strong{font-size:12px}
+.hero{height:690px}
+.stage-frame{inset:75px 5% 0;border-width:5px}
+.stage-sign{font-size:9px;letter-spacing:3px}
+.musician{width:90%;bottom:12%}
+.curtain{width:53%}
+.stage-caption{top:24%}
+.stage-caption h1{font-size:34px}
+.stage-caption p{font-size:12px}
+.spotlight{width:45%}
+.stats{gap:7px}
+.stat{padding:14px 5px}
+.stat strong{font-size:21px}
+.stat span{font-size:10px}
+main{padding:25px 4% 60px}
+.lesson{padding:20px}
+.nav-list{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<div id="particles"></div>
+
+<header class="topbar">
+<div class="brand">
+<div class="brand-icon"><i class="fa-solid fa-masks-theater"></i></div>
+<div>
+<strong>GRAND ART OPERA</strong>
+<small>ACADEMY OF CREATIVITY</small>
+</div>
+</div>
+<div class="top-actions">
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-house"></i> Beranda</button>
+<button onclick="window.print()"><i class="fa-solid fa-print"></i></button>
+</div>
+</header>
+
+<!-- PANGGUNG OPERA -->
+<section class="hero" id="home">
+
+<div class="stage-background">
+<div class="stage-frame">
+<div class="stage-sign">GRAND ART OPERA</div>
+
+<div class="chandelier">✧</div>
+
+<div class="musician">
+<div class="music-note note1">♪</div>
+<div class="music-note note2">♫</div>
+<div class="music-note note3">♬</div>
+
+<svg viewBox="0 0 500 470" class="violinist">
+<defs>
+<linearGradient id="suit" x1="0" x2="1" y1="0" y2="1">
+<stop stop-color="#47304f"/>
+<stop offset="1" stop-color="#110c1c"/>
+</linearGradient>
+<linearGradient id="violin" x1="0" x2="1">
+<stop stop-color="#6d2818"/>
+<stop offset=".5" stop-color="#e6a34c"/>
+<stop offset="1" stop-color="#7a301c"/>
+</linearGradient>
+<radialGradient id="face">
+<stop stop-color="#f6cba2"/>
+<stop offset="1" stop-color="#b97654"/>
+</radialGradient>
+</defs>
+
+<!-- KAKI -->
+<path d="M210 325 L190 418 L225 418 L250 337Z" fill="#18121c"/>
+<path d="M275 320 L300 417 L334 417 L310 320Z" fill="#211728"/>
+<path d="M183 415 L235 415 L241 432 L173 432Z" fill="#08090e"/>
+<path d="M295 415 L340 415 L355 432 L302 432Z" fill="#08090e"/>
+
+<!-- BADAN -->
+<path d="M190 155 Q250 125 305 160 L325 315 Q250 345 175 315Z" fill="url(#suit)"/>
+<path d="M224 145 L250 180 L277 145 L292 295 L208 295Z" fill="#f4e4d0"/>
+<path d="M190 155 L220 145 L250 185 L225 240 L208 320 L170 310Z" fill="#34233e"/>
+<path d="M305 155 L278 145 L250 185 L275 240 L292 320 L330 310Z" fill="#24172d"/>
+
+<!-- LEHER -->
+<rect x="235" y="115" width="30" height="42" rx="12" fill="url(#face)"/>
+
+<!-- WAJAH -->
+<ellipse cx="250" cy="90" rx="42" ry="53" fill="url(#face)"/>
+<path d="M208 88 Q197 22 250 26 Q303 20 292 89 L280 62 Q255 48 224 69Z" fill="#21151a"/>
+<path d="M208 83 Q195 115 216 128 L221 91Z" fill="#21151a"/>
+<ellipse cx="234" cy="91" rx="4" ry="2.5" fill="#21151a"/>
+<ellipse cx="265" cy="91" rx="4" ry="2.5" fill="#21151a"/>
+<path d="M239 111 Q250 117 261 110" stroke="#743c30" stroke-width="2" fill="none"/>
+
+<!-- TANGAN KIRI -->
+<path d="M188 170 Q140 185 130 240" stroke="#34233e" stroke-width="25" stroke-linecap="round" fill="none"/>
+<path d="M130 240 Q180 222 222 204" stroke="#d79c77" stroke-width="15" stroke-linecap="round" fill="none"/>
+
+<!-- TANGAN KANAN -->
+<g class="bow-arm">
+<path d="M300 175 Q345 180 363 225" stroke="#34233e" stroke-width="25" stroke-linecap="round" fill="none"/>
+<path d="M363 225 L400 182" stroke="#d79c77" stroke-width="15" stroke-linecap="round" fill="none"/>
+</g>
+
+<!-- BIOLA -->
+<g class="violin">
+<path d="M212 198 Q190 185 191 205 Q194 222 212 225 Q225 235 218 252 Q210 269 230 278 Q250 285 270 270 Q290 250 273 233 Q265 220 280 205 Q292 184 270 181 Q245 179 212 198Z"
+fill="url(#violin)" stroke="#e8b76e" stroke-width="3"/>
+<path d="M250 190 L265 153 L280 157 L272 205" fill="#9a5428" stroke="#d9a15c" stroke-width="2"/>
+<path d="M251 192 L268 250 M258 191 L275 250" stroke="#f8dcac" stroke-width="1.5" fill="none"/>
+<path d="M226 217 Q235 208 241 219 M266 216 Q273 207 279 216" stroke="#3d1c15" stroke-width="4" fill="none"/>
+</g>
+
+<!-- BUSUR -->
+<g class="bow">
+<path d="M190 160 L395 270" stroke="#d5a15d" stroke-width="5" stroke-linecap="round"/>
+<path d="M185 155 L400 265" stroke="#f5e8cb" stroke-width="1.5"/>
+</g>
+</svg>
+</div>
+
+<div class="stage-floor"></div>
+</div>
+</div>
+
+<div class="spotlight one"></div>
+<div class="spotlight two"></div>
+
+<div class="curtain curtain-left"></div>
+<div class="curtain curtain-right"></div>
+
+<div class="stage-caption">
+<div class="eyebrow">✦ WELCOME TO THE GRAND PERFORMANCE ✦</div>
+<h1>THE ART OF<br><span>CREATIVITY</span></h1>
+<p>
+Selamat datang di panggung kreativitas.
+Jelajahi keindahan seni rupa, musik, budaya,
+dan ekspresi melalui pembelajaran yang menarik.
+</p>
+<div class="hero-buttons">
+<button class="btn" onclick="document.getElementById('academy').scrollIntoView({behavior:'smooth'})">
+<i class="fa-solid fa-book-open"></i> Mulai Belajar
+</button>
+<button class="btn btn-outline" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+<i class="fa-solid fa-trophy"></i> Uji Kemampuan
+</button>
+</div>
+</div>
+
+<div class="stage-controls">
+<button class="stage-button" onclick="toggleCurtain()">
+<i class="fa-solid fa-expand"></i>
+<span id="curtainText">Buka Tirai</span>
+</button>
+</div>
+</section>
+
+<main id="academy">
+
+<div class="stats">
+<div class="stat">
+<i class="fa-solid fa-book-open"></i>
+<strong>20</strong>
+<span>Pokok Materi</span>
+</div>
+<div class="stat">
+<i class="fa-solid fa-palette"></i>
+<strong>2</strong>
+<span>Cabang Seni</span>
+</div>
+<div class="stat">
+<i class="fa-solid fa-graduation-cap"></i>
+<strong>XI</strong>
+<span>Kelas Semester 1</span>
+</div>
+</div>
+
+<div class="section-title">
+<small>THE LEARNING GALLERY</small>
+<h2>Galeri Pembelajaran</h2>
+<p>Pilih materi dan pelajari setiap bagian secara bertahap.</p>
+</div>
+
+<div class="layout">
+
+<aside class="sidebar">
+<h3><i class="fa-solid fa-list"></i> DAFTAR MATERI</h3>
+<input class="search" id="search" placeholder="Cari materi..." oninput="searchLessons()">
+
+<div class="nav-group">✦ SENI RUPA & KEBUDAYAAN</div>
+<div id="artNav" class="nav-list"></div>
+
+<div class="nav-group">✦ SENI MUSIK</div>
+<div id="musicNav" class="nav-list"></div>
+</aside>
+
+<section class="content">
+
+<div class="welcome-card">
+<h2>Selamat Datang di Panggung Seni!</h2>
+<p>
+Gunakan website ini sebagai teman belajar menghadapi ujian.
+Pelajari materi mulai nomor 1 sampai 20. Setiap materi disusun
+berdasarkan kisi-kisi dan dilengkapi penjelasan, contoh, serta poin penting.
+</p>
+<div class="progress-wrap">
+<div class="progress-label">
+<span>Progres pembelajaran</span>
+<strong id="progressText">0/20 materi</strong>
+</div>
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</div>
+</div>
+
+<article class="lesson" id="lessonContent"></article>
+</section>
+</div>
+
+<section class="quiz-section" id="quiz">
+<h2><i class="fa-solid fa-award"></i> Ujian Mini Seni Budaya</h2>
+<p>Uji pemahamanmu dengan soal pilihan ganda.</p>
+<div id="quizQuestions"></div>
+<button class="btn" onclick="gradeQuiz()">Periksa Jawaban</button>
+<button class="btn btn-outline" onclick="resetQuiz()">Ulangi Kuis</button>
+<div id="quizResult"></div>
+</section>
+</main>
+
+<footer>
+<strong>GRAND ART OPERA</strong>
+<p style="margin-top:10px">Seni Budaya Kelas XI · Semester 1</p>
+<p style="margin-top:5px">Belajar, Mengapresiasi, Berkreasi, dan Berkarya.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================================
+// ANIMASI PARTIKEL
+// ==================================
+const particleBox=document.getElementById('particles');
+
+for(let i=0;i<35;i++){
+const s=document.createElement('span');
+s.className='spark';
+s.style.left=Math.random()*100+'%';
+s.style.animationDuration=(8+Math.random()*15)+'s';
+s.style.animationDelay=(-Math.random()*20)+'s';
+s.style.width=s.style.height=(2+Math.random()*4)+'px';
+particleBox.appendChild(s);
+}
+
+// ==================================
+// ANIMASI TIRAI OPERA
+// ==================================
+const operaStage=document.querySelector('.hero');
+const curtainText=document.getElementById('curtainText');
+
+function openCurtain(){
+operaStage.classList.add('stage-open');
+curtainText.innerHTML='Tutup Tirai';
+}
+function closeCurtain(){
+operaStage.classList.remove('stage-open');
+curtainText.innerHTML='Buka Tirai';
+}
+function toggleCurtain(){
+if(operaStage.classList.contains('stage-open')){
+closeCurtain();
+}else{
+openCurtain();
+}
+}
+window.addEventListener('load',()=>{
+setTimeout(openCurtain,1200);
+});
+
+// ==================================
+// DATA 20 MATERI
+// ==================================
+const lessons=[
+{
+title:"Apresiasi Seni Rupa",group:"art",icon:"fa-eye",
+subtitle:"Memahami, menikmati, menilai, dan menghargai karya seni rupa.",
+sections:[
+["A. Pengertian",`Apresiasi seni rupa adalah kegiatan mengenali, memahami, menikmati, menafsirkan, dan memberikan penghargaan terhadap karya seni rupa. Apresiasi tidak hanya melihat keindahan karya, tetapi juga memahami ide, teknik, fungsi, dan pesan seniman.`],
+["B. Tujuan Apresiasi",`1. Mengembangkan kepekaan terhadap keindahan.
+2. Menambah pengetahuan tentang karya seni.
+3. Memahami gagasan dan pesan seniman.
+4. Menghargai kreativitas dan proses penciptaan.
+5. Mengembangkan kemampuan menilai karya secara objektif.`],
+["C. Tingkatan Apresiasi",`• Apresiasi empatik: menikmati karya berdasarkan pengamatan dan perasaan.
+• Apresiasi estetis: memahami dan menikmati nilai keindahan.
+• Apresiasi kritis: menganalisis dan menilai karya berdasarkan unsur serta prinsip seni.`],
+["D. Cara Mengapresiasi",`Mengamati karya, mengidentifikasi unsur visual, memahami tema, mencari makna, mempertimbangkan teknik, kemudian memberikan penilaian disertai alasan.`]
+],
+example:"Mengamati lukisan pemandangan, memperhatikan komposisi dan warna, memahami suasana yang ingin ditampilkan, lalu menghargai teknik pelukis."
+},
+{
+title:"Tiga Domain Seni",group:"art",icon:"fa-brain",
+subtitle:"Feeling, Valuing, dan Empathizing.",
+sections:[
+["A. Feeling (Perasaan)",`Feeling merupakan kemampuan merasakan atau mengalami respons emosional ketika berhadapan dengan karya seni. Perasaan dapat berupa senang, sedih, kagum, tenang, haru, atau tegang.`],
+["B. Valuing (Penghargaan)",`Valuing merupakan kemampuan memberikan nilai atau penghargaan terhadap karya seni berdasarkan kualitas, keindahan, teknik, gagasan, fungsi, dan maknanya.`],
+["C. Empathizing (Empati)",`Empathizing merupakan kemampuan memahami dan merasakan pengalaman, perasaan, kondisi, atau sudut pandang orang lain melalui karya seni.`],
+["D. Hubungan Ketiganya",`Feeling berkaitan dengan merasakan karya, valuing berkaitan dengan menghargai dan memberikan nilai, sedangkan empathizing berkaitan dengan memahami pengalaman atau perasaan pihak lain.`]
+],
+example:"Melihat lukisan tentang masyarakat: merasa terharu (feeling), menghargai teknik pelukis (valuing), dan memahami kehidupan yang digambarkan (empathizing)."
+},
+{
+title:"Contoh Feeling",group:"art",icon:"fa-heart",
+subtitle:"Respons perasaan ketika menikmati karya seni.",
+sections:[
+["A. Pengertian",`Feeling adalah respons perasaan atau emosi yang muncul ketika seseorang melihat, mendengar, atau mengalami karya seni.`],
+["B. Contoh",`• Merasa tenang melihat lukisan alam.
+• Merasa sedih melihat lukisan tentang bencana.
+• Merasa gembira melihat warna cerah.
+• Merasa kagum terhadap patung yang detail.
+• Merasa tegang saat menyaksikan drama.`],
+["C. Faktor yang Memengaruhi",`Pengalaman pribadi, suasana hati, tema karya, warna, bentuk, simbol, dan lingkungan sosial budaya.`]
+],
+example:"Melihat lukisan seorang anak yang sedang menunggu orang tuanya dapat menimbulkan perasaan haru dan simpati."
+},
+{
+title:"Contoh Valuing",group:"art",icon:"fa-star",
+subtitle:"Memberikan penilaian dan penghargaan terhadap karya seni.",
+sections:[
+["A. Pengertian",`Valuing merupakan kegiatan menentukan nilai atau memberikan penghargaan terhadap karya seni berdasarkan pertimbangan tertentu.`],
+["B. Contoh",`• Menghargai lukisan karena komposisinya seimbang.
+• Menilai patung berdasarkan kreativitas dan teknik.
+• Mengapresiasi penggunaan bahan daur ulang.
+• Menghargai karya tradisional karena nilai budayanya.`],
+["C. Dasar Penilaian",`Keaslian gagasan, penguasaan teknik, komposisi, kesesuaian tema, kreativitas, kualitas penyajian, dan makna karya.`],
+["D. Sikap yang Tepat",`Memberikan penilaian dengan alasan jelas, tidak merendahkan seniman, serta membedakan selera pribadi dengan kualitas karya.`]
+],
+example:"Saya menghargai lukisan tersebut karena komposisinya seimbang dan mampu menyampaikan pesan lingkungan dengan jelas."
+},
+{
+title:"Contoh Empathizing",group:"art",icon:"fa-people-arrows",
+subtitle:"Memahami perasaan dan pengalaman melalui karya seni.",
+sections:[
+["A. Pengertian",`Empathizing adalah kemampuan memahami kondisi, pengalaman, serta perasaan orang lain melalui penghayatan terhadap karya seni.`],
+["B. Contoh",`• Memahami perjuangan masyarakat melalui lukisan sejarah.
+• Merasakan kepedulian terhadap korban bencana melalui poster.
+• Memahami kehidupan petani melalui karya bertema pertanian.
+• Menghargai budaya daerah melalui karya tradisional.`],
+["C. Manfaat",`Menumbuhkan kepedulian sosial, toleransi, penghargaan terhadap perbedaan, dan pemahaman kehidupan masyarakat.`]
+],
+example:"Melihat poster pelestarian lingkungan membuat penikmat memahami dampak kerusakan alam terhadap masyarakat."
+},
+{
+title:"Aspek Pengindraan",group:"art",icon:"fa-eye",
+subtitle:"Sensasi, emosi, impresi, interpretasi, dan evaluasi.",
+sections:[
+["A. Sensasi",`Sensasi merupakan kesan awal yang diterima indra ketika berhadapan dengan karya seni. Misalnya melihat warna merah, mendengar suara keras, atau merasakan tekstur kasar.`],
+["B. Emosi",`Emosi merupakan reaksi perasaan yang muncul setelah menerima rangsangan indrawi, seperti senang, sedih, kagum, takut, atau terharu.`],
+["C. Impresi",`Impresi adalah kesan atau gambaran awal secara keseluruhan yang terbentuk ketika seseorang mengamati karya seni.`],
+["D. Interpretasi",`Interpretasi adalah proses menafsirkan makna, pesan, simbol, ide, atau maksud yang terkandung dalam karya seni.`],
+["E. Evaluasi",`Evaluasi merupakan proses menilai kualitas dan keberhasilan karya berdasarkan unsur, prinsip, teknik, gagasan, dan tujuan penciptaannya.`],
+["F. Perbedaan",`Sensasi = menerima rangsangan indra.
+Emosi = merasakan reaksi perasaan.
+Impresi = membentuk kesan awal.
+Interpretasi = menafsirkan makna.
+Evaluasi = memberikan penilaian.`]
+],
+example:"Melihat lukisan gelap (sensasi), merasa sedih (emosi), mendapat kesan muram (impresi), memahami pesannya (interpretasi), lalu menilai komposisinya (evaluasi)."
+},
+{
+title:"Pengembangan Sikap Empati kepada Profesi Seniman dan Budayawan",group:"art",icon:"fa-handshake",
+subtitle:"Menghormati pekerjaan, kreativitas, dan kontribusi pelaku seni.",
+sections:[
+["A. Pengertian",`Sikap empati kepada seniman dan budayawan adalah kemampuan memahami, menghargai, dan peduli terhadap pengalaman, perjuangan, pekerjaan, serta kontribusi mereka.`],
+["B. Bentuk Sikap Empati",`• Menghargai hasil karya dan proses penciptaannya.
+• Tidak melakukan plagiarisme.
+• Tidak merendahkan profesi seniman.
+• Menghormati hak cipta.
+• Mendukung pertunjukan serta pameran seni.
+• Menghargai keberagaman budaya.
+• Memberikan kritik secara sopan.`],
+["C. Peran Seniman",`Menghasilkan karya seni, mengembangkan kreativitas, menyampaikan gagasan, dan menghadirkan pengalaman estetis.`],
+["D. Peran Budayawan",`Mengkaji, mengembangkan, mendokumentasikan, melestarikan, dan memperkenalkan nilai serta tradisi budaya.`],
+["E. Manfaat",`Menumbuhkan penghargaan terhadap profesi seni, menjaga kebudayaan, memperkuat identitas bangsa, dan meningkatkan kepedulian sosial.`]
+],
+example:"Menghadiri pameran lukisan lokal, menghargai perajin tradisional, dan tidak menggunakan karya orang lain tanpa izin."
+},
+{
+title:"Tiga Wujud Kebudayaan",group:"art",icon:"fa-landmark",
+subtitle:"Konsep, aktivitas, dan artefak.",
+sections:[
+["A. Pengertian",`Kebudayaan adalah keseluruhan sistem gagasan, tindakan, dan hasil karya manusia yang berkembang dalam kehidupan masyarakat serta dipelajari dan diwariskan.`],
+["B. Konsep atau Gagasan",`Berupa ide, nilai, norma, kepercayaan, aturan, dan pandangan hidup masyarakat. Wujud ini bersifat abstrak.`],
+["C. Aktivitas atau Tindakan",`Berupa perilaku, kegiatan, kebiasaan, dan tindakan manusia dalam kehidupan bermasyarakat.`],
+["D. Artefak atau Hasil Karya",`Berupa benda atau hasil karya manusia yang dapat dilihat dan disentuh, seperti rumah adat, pakaian tradisional, alat musik, dan kerajinan.`],
+["E. Perbedaan",`Konsep = sesuatu yang dipikirkan atau diyakini.
+Aktivitas = sesuatu yang dilakukan.
+Artefak = sesuatu yang dihasilkan.`],
+["F. Contoh",`Nilai penghormatan terhadap leluhur (konsep), upacara adat (aktivitas), pakaian adat dan alat musik (artefak).`]
+],
+example:"Dalam budaya gamelan: nilai kebersamaan merupakan konsep, memainkan gamelan merupakan aktivitas, dan instrumen gamelan merupakan artefak."
+},
+{
+title:"Sifat Proses Kreatif Seniman",group:"art",icon:"fa-lightbulb",
+subtitle:"Fluensi, fleksibilitas, originalitas, elaborasi, dan redefinisi.",
+sections:[
+["A. Fluensi (Kelancaran)",`Kemampuan menghasilkan banyak gagasan atau alternatif ide dalam waktu tertentu.`],
+["B. Fleksibilitas (Keluwesan)",`Kemampuan menghasilkan gagasan dari berbagai sudut pandang atau mengubah pendekatan ketika menghadapi masalah.`],
+["C. Originalitas (Keaslian)",`Kemampuan menciptakan ide yang unik, baru, berbeda, dan tidak sekadar meniru karya orang lain.`],
+["D. Elaborasi (Pengembangan)",`Kemampuan mengembangkan ide sederhana menjadi lebih rinci, terstruktur, lengkap, dan matang.`],
+["E. Redefinisi (Perumusan Kembali)",`Kemampuan melihat suatu objek, bahan, atau masalah dengan cara baru sehingga memiliki fungsi atau makna berbeda.`],
+["F. Ringkasan",`Fluensi = banyak ide.
+Fleksibilitas = beragam cara.
+Originalitas = ide unik.
+Elaborasi = memperinci ide.
+Redefinisi = memaknai atau menggunakan kembali dengan sudut pandang baru.`]
+],
+example:"Seniman membuat banyak desain, mencoba berbagai gaya, membuat desain unik, memperinci ornamen, dan mengubah barang bekas menjadi karya seni."
+},
+{
+title:"Tahap-Tahap Berekspresi",group:"art",icon:"fa-route",
+subtitle:"Mengamati, menanyakan, mencoba, menalar, dan menyajikan.",
+sections:[
+["A. Mengamati",`Mengumpulkan informasi melalui pengamatan terhadap objek, lingkungan, karya seni, bentuk, warna, tekstur, dan peristiwa.`],
+["B. Menanyakan",`Merumuskan pertanyaan untuk memperjelas informasi, menemukan masalah, dan memahami objek yang akan dijadikan sumber penciptaan.`],
+["C. Mencoba",`Melakukan eksperimen, mencoba teknik, media, alat, bahan, serta berbagai alternatif penyelesaian karya.`],
+["D. Menalar",`Mengolah informasi, membandingkan hasil percobaan, memilih gagasan, dan menentukan keputusan kreatif.`],
+["E. Menyajikan",`Menampilkan, memamerkan, atau mempresentasikan hasil karya kepada orang lain disertai penjelasan proses penciptaannya.`],
+["F. Urutan",`Mengamati → Menanyakan → Mencoba → Menalar → Menyajikan.`]
+],
+example:"Mengamati bunga, menanyakan bentuknya, mencoba membuat sketsa, menalar komposisi terbaik, kemudian menyajikan lukisan."
+},
+{
+title:"Penentuan Sumber Inspirasi Karya",group:"art",icon:"fa-mountain-sun",
+subtitle:"Menemukan gagasan yang menjadi dasar penciptaan karya seni.",
+sections:[
+["A. Pengertian",`Sumber inspirasi adalah segala sesuatu yang memberikan rangsangan, ide, atau dorongan bagi seniman untuk menciptakan karya seni.`],
+["B. Macam-Macam Sumber Inspirasi",`1. Alam: gunung, laut, bunga, hewan, dan langit.
+2. Lingkungan sosial: kehidupan masyarakat dan peristiwa sosial.
+3. Budaya: adat istiadat, tarian, pakaian tradisional, dan sejarah.
+4. Pengalaman pribadi: kenangan dan perjalanan.
+5. Imajinasi: dunia khayalan, mimpi, dan gagasan abstrak.
+6. Karya seni lain: referensi pembelajaran, bukan untuk menjiplak.`],
+["C. Cara Menentukan Inspirasi",`Mengamati lingkungan, mengenali ketertarikan pribadi, mencatat ide, melakukan riset, menentukan tema, dan mengembangkan gagasan secara orisinal.`],
+["D. Kriteria",`Memiliki potensi untuk dikembangkan, sesuai tujuan karya, menarik bagi pencipta, mempunyai makna, dan memungkinkan diwujudkan dengan media yang tersedia.`]
+],
+example:"Pemandangan pantai dapat menjadi inspirasi lukisan, sedangkan kehidupan nelayan dapat menjadi tema karya tentang masyarakat pesisir."
+},
+{
+title:"Penentuan Interes Seni",group:"art",icon:"fa-palette",
+subtitle:"Menentukan ketertarikan dan kecenderungan dalam berkarya.",
+sections:[
+["A. Pengertian",`Interes seni adalah kecenderungan atau ketertarikan seseorang terhadap bidang, tema, gagasan, atau persoalan tertentu dalam kegiatan seni.`],
+["B. Tujuan",`Menentukan arah kreativitas, memperjelas fokus berkarya, membantu memilih tema, dan memberikan identitas pada karya.`],
+["C. Contoh Interes Seni",`• Interes sosial: kemiskinan, pendidikan, dan persatuan.
+• Interes alam: lingkungan, tumbuhan, dan hewan.
+• Interes budaya: tradisi, sejarah, dan adat.
+• Interes estetis: garis, warna, komposisi, dan bentuk.
+• Interes personal: pengalaman dan perasaan pribadi.`],
+["D. Cara Menentukan",`Mengenali minat pribadi, memperhatikan isu penting, melakukan pengamatan, kemudian memilih fokus yang ingin disampaikan melalui karya.`]
+],
+example:"Seseorang yang peduli lingkungan dapat memilih interes sosial-lingkungan dan membuat karya tentang pencemaran sungai."
+},
+{
+title:"Penentuan Interes Bentuk",group:"art",icon:"fa-shapes",
+subtitle:"Menentukan bentuk visual untuk menyampaikan gagasan.",
+sections:[
+["A. Pengertian",`Interes bentuk adalah kecenderungan atau pilihan seniman terhadap bentuk visual tertentu yang digunakan untuk mengungkapkan ide dan gagasan.`],
+["B. Jenis Bentuk",`• Figuratif: menggambarkan objek yang dapat dikenali, seperti manusia, hewan, dan tumbuhan.
+• Nonfiguratif/abstrak: tidak menggambarkan objek nyata secara langsung.
+• Geometris: bentuk teratur seperti lingkaran, segitiga, dan persegi.
+• Organis: bentuk bebas yang menyerupai alam.`],
+["C. Faktor Penentuan",`Tema, pesan, karakter seniman, media, teknik, serta kesesuaian bentuk dengan tujuan karya.`],
+["D. Perbedaan Interes Seni dan Interes Bentuk",`Interes seni menentukan hal atau persoalan yang menarik perhatian seniman, sedangkan interes bentuk menentukan cara visual untuk mewujudkan gagasan.`]
+],
+example:"Tema pencemaran lingkungan dapat diwujudkan melalui lukisan figuratif atau komposisi abstrak."
+},
+{
+title:"Unsur Visual: Garis",group:"art",icon:"fa-grip-lines",
+subtitle:"Pengertian, jenis, karakter, dan fungsi garis.",
+sections:[
+["A. Pengertian",`Garis adalah unsur seni rupa berupa jejak memanjang yang terbentuk dari titik-titik yang saling berhubungan. Garis dapat membatasi bentuk, membangun struktur, dan menyampaikan kesan.`],
+["B. Jenis Garis",`• Horizontal: mendatar, kesan tenang dan stabil.
+• Vertikal: tegak, kesan kokoh dan kuat.
+• Diagonal: miring, kesan gerak dan dinamis.
+• Lengkung: kesan lembut dan luwes.
+• Zig-zag: kesan tajam dan energik.
+• Bergelombang: kesan mengalir.
+• Putus-putus: kesan terputus atau ritme tertentu.`],
+["C. Fungsi Garis",`Membentuk objek, membuat batas bidang, menunjukkan arah, menciptakan tekstur, membangun perspektif, dan mengekspresikan perasaan.`],
+["D. Karakter Garis",`Garis tebal dapat memberikan kesan kuat, garis tipis memberikan kesan halus, garis rapat menghasilkan kesan gelap, dan garis renggang memberikan kesan ringan.`]
+],
+example:"Garis horizontal pada gambar laut dapat memberikan kesan tenang, sedangkan garis diagonal menciptakan kesan dinamis."
+},
+{
+title:"Notasi Warna dan Warna",group:"art",icon:"fa-swatchbook",
+subtitle:"Memahami warna, pengelompokan, karakter, dan pencampurannya.",
+sections:[
+["A. Pengertian",`Warna merupakan unsur visual yang muncul karena cahaya dan ditangkap oleh indra penglihatan. Warna menciptakan suasana, karakter, kontras, dan keindahan.`],
+["B. Warna Primer",`Dalam teori warna pigmen tradisional, warna primer adalah merah, kuning, dan biru.`],
+["C. Warna Sekunder",`Merah + kuning = jingga.
+Kuning + biru = hijau.
+Biru + merah = ungu.`],
+["D. Warna Tersier",`Warna tersier merupakan hasil pencampuran warna primer dengan warna sekunder yang berdekatan, misalnya kuning kehijauan dan merah kejinggaan.`],
+["E. Warna Panas dan Dingin",`Warna panas: merah, jingga, dan kuning; memberikan kesan hangat dan energik.
+Warna dingin: biru, hijau, dan ungu; memberikan kesan sejuk dan tenang.`],
+["F. Warna Netral dan Monokromatik",`Warna netral meliputi hitam, putih, dan abu-abu. Monokromatik menggunakan satu keluarga warna dengan variasi tingkat terang dan gelap.`],
+["G. Notasi atau Kode Warna",`Warna digital dapat dinyatakan dengan HEX, RGB, atau HSL. Contoh HEX: merah #FF0000, hijau #00FF00, biru #0000FF.`],
+["H. Fungsi Warna",`Membangun suasana, memperjelas objek, menciptakan kontras, memperkuat karakter, serta menyampaikan simbol dan pesan.`]
+],
+example:"Warna merah dapat menggambarkan semangat atau keberanian, sedangkan biru sering digunakan untuk menghadirkan suasana tenang."
+},
+{
+title:"Unsur Seni Rupa: Ruang",group:"art",icon:"fa-cube",
+subtitle:"Ruang nyata, ruang semu, kedalaman, dan perspektif.",
+sections:[
+["A. Pengertian",`Ruang adalah unsur seni rupa yang berkaitan dengan keluasan, jarak, posisi, dan kedalaman suatu objek.`],
+["B. Ruang Nyata",`Ruang yang benar-benar memiliki volume dan dapat diamati secara fisik, misalnya patung, instalasi, dan bangunan.`],
+["C. Ruang Semu",`Ruang yang memberikan kesan kedalaman atau jarak pada bidang datar, misalnya lukisan dan gambar perspektif.`],
+["D. Cara Membentuk Kesan Ruang",`• Perspektif: menggunakan garis dan titik hilang.
+• Perbedaan ukuran: objek jauh digambarkan lebih kecil.
+• Tumpang tindih: objek depan menutupi objek belakang.
+• Gelap-terang: membentuk kesan volume.
+• Warna: membantu menunjukkan jarak.`],
+["E. Fungsi Ruang",`Memberikan kedalaman, menciptakan komposisi, menunjukkan posisi objek, dan membangun kesan tiga dimensi.`]
+],
+example:"Pada gambar jalan, sisi jalan yang semakin mengecil menuju titik hilang menciptakan kesan ruang dan kedalaman."
+},
+{
+title:"Unsur Seni Rupa: Bentuk",group:"art",icon:"fa-draw-polygon",
+subtitle:"Bentuk dua dimensi, tiga dimensi, geometris, dan organis.",
+sections:[
+["A. Pengertian",`Bentuk adalah wujud suatu objek yang dapat dikenali melalui batas, struktur, bidang, atau volume.`],
+["B. Bentuk Dua Dimensi",`Memiliki panjang dan lebar, tetapi tidak mempunyai volume nyata. Contohnya gambar, lukisan, ilustrasi, dan desain grafis.`],
+["C. Bentuk Tiga Dimensi",`Memiliki panjang, lebar, dan tinggi serta volume atau ruang. Contohnya patung, keramik, bangunan, dan instalasi.`],
+["D. Bentuk Geometris",`Bentuk teratur dan dapat diukur, seperti lingkaran, persegi, segitiga, kubus, bola, dan tabung.`],
+["E. Bentuk Organis",`Bentuk bebas yang terinspirasi dari alam, seperti daun, awan, tubuh manusia, dan bebatuan.`],
+["F. Fungsi Bentuk",`Mewujudkan gagasan, membangun identitas objek, memperkuat karakter karya, dan menyampaikan pesan visual.`]
+],
+example:"Lingkaran dan kubus merupakan bentuk geometris, sedangkan bentuk daun dan awan merupakan bentuk organis."
+},
+{
+title:"Tahap-Tahap Menggubah Musik",group:"music",icon:"fa-music",
+subtitle:"Proses merancang dan menyusun musik menjadi sebuah komposisi.",
+sections:[
+["A. Pengertian",`Menggubah musik adalah proses mengolah atau menyusun unsur-unsur musik untuk menghasilkan komposisi atau sajian musik tertentu. Proses ini melibatkan melodi, irama, harmoni, tempo, dinamika, dan bentuk lagu.`],
+["B. Menentukan Ide atau Tema",`Menentukan gagasan, suasana, pesan, tujuan, dan karakter musik yang ingin diwujudkan.`],
+["C. Menentukan Bentuk dan Struktur",`Memilih bentuk musik, misalnya lagu sederhana dengan bagian bait dan reff, serta menentukan susunan bagian komposisi.`],
+["D. Menyusun Melodi",`Menentukan rangkaian nada yang menjadi bagian utama lagu.`],
+["E. Menentukan Irama dan Harmoni",`Menentukan pola ketukan, birama, akor, dan hubungan antarnada.`],
+["F. Menentukan Aransemen dan Instrumen",`Memilih alat musik, pembagian peran instrumen, pengiring, serta teknik penyajian.`],
+["G. Latihan dan Evaluasi",`Mencoba hasil gubahan, mendengarkan kembali, memperbaiki bagian yang kurang sesuai, dan menyempurnakan komposisi.`],
+["H. Penyajian",`Menampilkan hasil musik kepada pendengar, baik secara langsung maupun melalui rekaman.`]
+],
+example:"Menciptakan lagu bertema persahabatan dimulai dari ide, menyusun melodi, menentukan irama dan akor, memilih instrumen, latihan, evaluasi, lalu menampilkan lagu."
+},
+{
+title:"Pembagian Suara Vokal",group:"music",icon:"fa-microphone-lines",
+subtitle:"Jenis suara manusia berdasarkan jangkauan nada.",
+sections:[
+["A. Pengertian",`Suara vokal adalah bunyi yang dihasilkan manusia melalui getaran pita suara. Dalam paduan suara, penyanyi dikelompokkan berdasarkan jangkauan nada dan karakter suara.`],
+["B. Suara Wanita",`• Sopran: suara wanita dengan jangkauan nada tinggi.
+• Mezzo-sopran: suara wanita dengan jangkauan menengah.
+• Alto/Kontralto: suara wanita dengan jangkauan rendah.`],
+["C. Suara Pria",`• Tenor: suara pria dengan jangkauan tinggi.
+• Bariton: suara pria dengan jangkauan menengah.
+• Bas: suara pria dengan jangkauan rendah.`],
+["D. Paduan Suara Campuran",`SATB merupakan susunan paduan suara:
+S = Soprano.
+A = Alto.
+T = Tenor.
+B = Bass.`],
+["E. Hal yang Memengaruhi Pengelompokan",`Jangkauan nada, kenyamanan bernyanyi, kualitas atau warna suara (timbre), dan kemampuan penyanyi.`],
+["F. Catatan Penting",`Jangkauan nada setiap orang dapat berbeda. Pengelompokan suara dilakukan berdasarkan kemampuan vokal sebenarnya dan tidak dipaksakan.`]
+],
+example:"Dalam paduan suara SATB, sopran menyanyikan bagian tinggi, alto bagian rendah wanita, tenor bagian tinggi pria, dan bass bagian rendah pria."
+},
+{
+title:"Pelaku dan Profesi dalam Musik",group:"music",icon:"fa-users",
+subtitle:"Mengenal orang-orang yang berperan dalam proses musik.",
+sections:[
+["A. Komposer/Pencipta Lagu",`Orang yang menciptakan komposisi musik atau lagu, termasuk melodi, harmoni, dan struktur musik.`],
+["B. Lirikus",`Orang yang menulis lirik atau kata-kata dalam sebuah lagu.`],
+["C. Aranjer",`Orang yang menyusun atau mengolah kembali komposisi musik agar dapat disajikan dengan susunan instrumen, harmoni, dan gaya tertentu.`],
+["D. Penyanyi/Vokalis",`Orang yang membawakan lagu menggunakan suara manusia.`],
+["E. Instrumentalis",`Musisi yang memainkan alat musik, seperti gitaris, pianis, pemain biola, pemain drum, dan pemain bass.`],
+["F. Dirigen/Konduktor",`Pemimpin pertunjukan musik atau paduan suara yang mengatur tempo, dinamika, ekspresi, dan kekompakan pemain.`],
+["G. Produser Musik",`Orang yang mengarahkan proses produksi musik, mulai dari konsep, rekaman, hingga hasil akhir.`],
+["H. Sound Engineer",`Orang yang menangani aspek teknis suara, seperti perekaman, pencampuran, dan kualitas audio.`],
+["I. Musisi/Pemusik",`Sebutan umum bagi orang yang berkegiatan dalam bidang musik, baik mencipta, memainkan, maupun membawakan musik.`],
+["J. Kritikus Musik",`Orang yang mengulas, menganalisis, dan memberikan penilaian terhadap karya atau pertunjukan musik.`],
+["K. Manajer Musik",`Orang yang mengatur dan mengelola karier, jadwal, kerja sama, serta kebutuhan profesional musisi.`]
+],
+example:"Dalam produksi lagu, komposer membuat musik, lirikus menulis lirik, aranjer mengolah susunan musik, vokalis menyanyi, dan sound engineer menangani rekaman."
+}
+];
+
+// ==================================
+// NAVIGASI MATERI
+// ==================================
+let current=0;
+let completed=new Set();
+
+const artNav=document.getElementById('artNav');
+const musicNav=document.getElementById('musicNav');
+
+function buildNav(){
+artNav.innerHTML='';
+musicNav.innerHTML='';
+
+lessons.forEach((l,i)=>{
+const el=document.createElement('div');
+el.className='nav-item'+(i===current?' active':'')+(completed.has(i)?' done':'');
+el.innerHTML=`
+<span class="num">${String(i+1).padStart(2,'0')}</span>
+<i class="fa-solid ${l.icon}"></i>
+<span>${l.title}</span>`;
+el.onclick=()=>showLesson(i);
+
+(l.group==='art'?artNav:musicNav).appendChild(el);
+});
+}
+
+function showLesson(i){
+current=i;
+const l=lessons[i];
+
+document.getElementById('lessonContent').innerHTML=`
+<div class="lesson-head">
+<small>LESSON ${String(i+1).padStart(2,'0')} / 20 · ${l.group==='art'?'SENI RUPA & KEBUDAYAAN':'SENI MUSIK'}</small>
+<h2><i class="fa-solid ${l.icon}"></i> ${l.title}</h2>
+<p>${l.subtitle}</p>
+</div>
+<span class="tag">Materi ${i+1}</span>
+<span class="tag">${l.group==='art'?'Seni Rupa':'Seni Musik'}</span>
+<span class="tag">Kelas XI</span>
+
+${l.sections.map(s=>`
+<h3>${s[0]}</h3>
+<p>${s[1].replace(/\n/g,'<br>')}</p>
+`).join('')}
+
+<div class="example">
+<strong><i class="fa-solid fa-lightbulb"></i> CONTOH PENERAPAN</strong>
+<p>${l.example}</p>
+</div>
+
+<div class="callout">
+<strong>✦ Poin Penting:</strong>
+Pahami pengertian, ciri-ciri, fungsi, serta contoh setiap submateri. Jangan hanya menghafal istilah, tetapi pahami perbedaannya.
+</div>
+
+<div class="lesson-footer">
+<button onclick="showLesson(${Math.max(0,i-1)})" ${i===0?'disabled':''}>
+<i class="fa-solid fa-arrow-left"></i> Sebelumnya
+</button>
+<button onclick="markDone()">
+<i class="fa-solid fa-check"></i> Tandai Selesai
+</button>
+<button onclick="showLesson(${Math.min(19,i+1)})" ${i===19?'disabled':''}>
+Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>`;
+
+buildNav();
+}
+
+function markDone(){
+completed.add(current);
+updateProgress();
+buildNav();
+toast('Materi berhasil ditandai selesai!');
+}
+
+function updateProgress(){
+const n=completed.size;
+document.getElementById('progressText').textContent=n+'/20 materi';
+document.getElementById('progressBar').style.width=(n/20*100)+'%';
+}
+
+function searchLessons(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.nav-item').forEach(el=>{
+el.style.display=el.textContent.toLowerCase().includes(q)?'flex':'none';
+});
+}
+
+function toast(t){
+const el=document.getElementById('toast');
+el.textContent=t;
+el.style.display='block';
+setTimeout(()=>el.style.display='none',2200);
+}
+
+// ==================================
+// KUIS INTERAKTIF
+// ==================================
+const questions=[
+{q:"Apa yang dimaksud dengan apresiasi seni rupa?",o:["Membuat karya tanpa tujuan","Memahami, menikmati, dan menghargai karya seni","Menjual karya seni","Meniru karya seniman"],a:1,e:"Apresiasi adalah kegiatan memahami, menikmati, dan menghargai karya seni."},
+{q:"Domain feeling dalam seni berkaitan dengan...",o:["Perasaan dan emosi","Penjualan karya","Teknik pemasaran","Ukuran karya"],a:0,e:"Feeling adalah respons perasaan ketika menikmati karya."},
+{q:"Kemampuan menghargai dan memberikan nilai pada karya disebut...",o:["Feeling","Valuing","Empathizing","Sensasi"],a:1,e:"Valuing berhubungan dengan penilaian dan penghargaan."},
+{q:"Aspek yang berkaitan dengan penafsiran makna karya adalah...",o:["Sensasi","Emosi","Interpretasi","Evaluasi"],a:2,e:"Interpretasi merupakan kegiatan menafsirkan makna."},
+{q:"Wujud kebudayaan berupa benda hasil karya manusia disebut...",o:["Konsep","Aktivitas","Artefak","Norma"],a:2,e:"Artefak merupakan wujud kebudayaan berbentuk benda."},
+{q:"Kemampuan menghasilkan banyak ide disebut...",o:["Originalitas","Fluensi","Elaborasi","Redefinisi"],a:1,e:"Fluensi adalah kelancaran menghasilkan gagasan."},
+{q:"Tahapan berekspresi setelah mencoba adalah...",o:["Mengamati","Menyajikan","Menalar","Menanyakan"],a:2,e:"Urutannya: mengamati, menanyakan, mencoba, menalar, menyajikan."},
+{q:"Garis diagonal memberikan kesan...",o:["Diam dan stabil","Gerak dan dinamis","Selalu lembut","Tidak memiliki arah"],a:1,e:"Garis diagonal sering menimbulkan kesan dinamis."},
+{q:"Campuran warna merah dan kuning menghasilkan...",o:["Hijau","Ungu","Jingga","Biru"],a:2,e:"Merah dan kuning menghasilkan warna jingga."},
+{q:"Ruang semu biasanya ditemukan pada...",o:["Lukisan perspektif","Patung nyata saja","Batu alam","Bangunan asli"],a:0,e:"Ruang semu memberikan kesan kedalaman pada bidang datar."},
+{q:"Bentuk yang mempunyai panjang, lebar, dan tinggi adalah...",o:["Dua dimensi","Tiga dimensi","Garis","Titik"],a:1,e:"Bentuk tiga dimensi memiliki volume."},
+{q:"Tahap awal dalam menggubah musik adalah...",o:["Penyajian","Evaluasi","Menentukan ide atau tema","Rekaman akhir"],a:2,e:"Gagasan dan tema menjadi dasar penggubahan musik."},
+{q:"Suara wanita dengan jangkauan tinggi disebut...",o:["Alto","Bass","Tenor","Sopran"],a:3,e:"Sopran merupakan jenis suara wanita dengan jangkauan tinggi."},
+{q:"Orang yang memimpin paduan suara disebut...",o:["Lirikus","Dirigen","Instrumentalis","Kritikus"],a:1,e:"Dirigen mengatur tempo, dinamika, dan kekompakan."},
+{q:"Kemampuan menciptakan ide yang unik disebut...",o:["Fleksibilitas","Fluensi","Originalitas","Evaluasi"],a:2,e:"Originalitas berkaitan dengan keaslian dan keunikan ide."}
+];
+
+function renderQuiz(){
+document.getElementById('quizQuestions').innerHTML=
+questions.map((q,i)=>`
+<div class="question" id="q${i}">
+<p>${i+1}. ${q.q}</p>
+${q.o.map((o,j)=>`
+<label class="option">
+<input type="radio" name="q${i}" value="${j}">
+${String.fromCharCode(65+j)}. ${o}
+</label>`).join('')}
+</div>`).join('');
+}
+
+function gradeQuiz(){
+let score=0,answered=0;
+
+questions.forEach((q,i)=>{
+const selected=document.querySelector(`input[name="q${i}"]:checked`);
+const options=document.querySelectorAll(`#q${i} .option`);
+
+options.forEach((o,j)=>{
+o.classList.remove('correct','wrong');
+if(j===q.a)o.classList.add('correct');
+if(selected&&j===Number(selected.value)&&j!==q.a)o.classList.add('wrong');
+});
+
+if(selected){
+answered++;
+if(Number(selected.value)===q.a)score++;
+}
+});
+
+const percent=Math.round(score/questions.length*100);
+
+document.getElementById('quizResult').innerHTML=`
+<div class="callout">
+<h3>HASIL KUIS</h3>
+<p>Jawaban benar: <strong>${score} dari ${questions.length}</strong></p>
+<p>Jawaban terisi: ${answered} dari ${questions.length}</p>
+<h2 style="color:var(--gold2);margin-top:8px">${percent}/100</h2>
+<p>${percent>=85?'Luar biasa! Pemahamanmu sangat baik.':percent>=70?'Bagus! Terus tingkatkan pemahamanmu.':percent>=50?'Cukup baik. Pelajari kembali materi.':'Jangan menyerah! Baca kembali materi dan coba lagi.'}</p>
+</div>
+${questions.map((q,i)=>`
+<p style="margin:8px 0">
+<strong>${i+1}. ${q.o[q.a]}</strong><br>
+<span style="color:#bdaeb9">${q.e}</span>
+</p>`).join('')}`;
+
+document.getElementById('quizResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function resetQuiz(){
+renderQuiz();
+document.getElementById('quizResult').innerHTML='';
+}
+
+// ==================================
+// INISIALISASI WEBSITE
+// ==================================
+buildNav();
+showLesson(0);
+renderQuiz();
+
+</script>
+</body>
+</html>
